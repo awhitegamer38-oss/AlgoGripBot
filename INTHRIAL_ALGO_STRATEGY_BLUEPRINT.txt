@@ -1,0 +1,116 @@
+================================================================================
+          INTHRIAL ALGO GRIP — COMPLETE STRATEGY & OPERATING MANUAL
+   Automated Delivery Swing Trading Engine • Groww API Integration • 24/7 Run
+================================================================================
+
+NAMASTE / WELCOME!
+Yeh document INTHRIAL ALGO GRIP trading bot ka complete official strategy blueprint 
+aur step-by-step user manual hai — Open se lekar Close tak, Buy-Sell execution, 
+API connection, 24/7 background running, aur risk management ka poora guide.
+
+--------------------------------------------------------------------------------
+1. CORE STRATEGY MANDATE (MUL NITI & ASUL)
+--------------------------------------------------------------------------------
+- Product Type: Delivery CNC Only (Cash-and-Carry)
+  * Yeh bot Intraday ya F&O (Futures & Options) bilkul nahi karta.
+  * 100% Delivery buys hoti hain — koi leverage nahi, zero liquidation risk.
+- Stop-Loss Policy: Zero Stop-Loss (Kabhi bhi loss book nahi karta)
+  * Market kitna bhi gire, bot positions ko delivery swing hold par rakhta hai 
+    jab tak wo apne predefined profit target par nahi pahunch jaate.
+- Maximum Capacity: Maximum 5 concurrent grid buy positions (Slots 1 to 5).
+  * Agar 5 positions open hain, toh naye buy orders halt ho jaate hain taaki 
+    capital safe rahe (Capital Protection Mandate).
+
+--------------------------------------------------------------------------------
+2. 5-STEP GRID ACCUMULATION (KAISE BUY HOTA HAI)
+--------------------------------------------------------------------------------
+Bot Last Traded Price (LTP) aur Reference High (OH) ko track karta hai:
+- Slot 1 (S1): 
+  * Trigger: Reference High se -1.89% ka cumulative dip aane par.
+  * Target Exit: S1 Buy Price se +2.00% profit par automatically Sell.
+- Slot 2 (S2): 
+  * Trigger: S1 Buy Price se aage aur -1.00% dip aane par.
+  * Target Exit: S2 Buy Price se +2.50% profit par automatically Sell.
+- Slot 3 (S3): 
+  * Trigger: S2 Buy Price se aage aur -1.00% dip aane par.
+  * Target Exit: S3 Buy Price se +2.50% profit par automatically Sell.
+- Slot 4 (S4): 
+  * Trigger: S3 Buy Price se aage aur -1.00% dip aane par.
+  * Target Exit: S4 Buy Price se +2.50% profit par automatically Sell.
+- Slot 5 (S5): 
+  * Trigger: S4 Buy Price se aage aur -1.00% dip aane par.
+  * Target Exit: S5 Buy Price se +2.50% profit par automatically Sell.
+- Max Limit Halt: 
+  * Agar 5 slots bhar chuke hain, toh bot naya buy nahi karega jab tak kisi 
+    ek slot ka target hit hokar exit na ho jaye.
+
+--------------------------------------------------------------------------------
+3. INDEPENDENT PROFIT BOOKING (KAISE SELL HOTA HAI)
+--------------------------------------------------------------------------------
+- Har slot ka apna alag buy price aur alag target hota hai.
+- Agar Slot 3 ka target (+2.50%) hit hota hai, toh sirf Slot 3 exit hoga aur 
+  uska cash turant free hokar profit ledger mein book ho jayega.
+- Ek baar target hit hote hi bot instant Groww API par CNC SELL order lagata hai,
+  aur Telegram par profit alert bhej deta hai.
+
+--------------------------------------------------------------------------------
+4. LOT SIZING & CAPITAL MANAGEMENT
+--------------------------------------------------------------------------------
+- Settings mein user configure kar sakta hai:
+  * Lots Per Buy: Kitne lot ek baar mein buy honge (e.g. 1 lot, 2 lots)
+  * Shares Per Lot: Ek lot mein kitne shares (e.g. 25 shares per lot)
+  * Formula: Total Qty = Lots Per Buy × Shares Per Lot
+  * Amount Per Buy = Total Qty × LTP
+- Liquid Parking Asset:
+  * Jo capital trades mein deployed nahi hota, wo Groww Cash / Liquid Parking mein 
+    rehta hai aur ready-to-deploy capital buffer ban kar rehta hai.
+
+--------------------------------------------------------------------------------
+5. GROWW API SETUP & 2-KEY DIRECT LOGIN
+--------------------------------------------------------------------------------
+Is bot mein daily TOTP token generate karne ka jhanjhat nahi hai!
+Sirf 2 Keys chahiye:
+- Step 1: Groww Developer Portal (api.groww.in) se apna "API Key" aur "Secret Key" lein.
+- Step 2: INTHRIAL ALGO Web Terminal kholein -> "⚙️ API & Settings" par click karein.
+- Step 3: Groww API Key aur Groww Secret Key paste karein.
+- Step 4: "⚡ Connect Groww Account (Verify & Save)" button dabayein.
+- Bot automatically daily access token secure generate karke SQLite database mein 
+  save kar lega, aur token expire hone par background mein auto-refresh karega!
+
+--------------------------------------------------------------------------------
+6. BOT KO 24/7 BACKGROUND MEIN CHALANA (CMD BAND HONE PAR BHI)
+--------------------------------------------------------------------------------
+- Bot ko Start karna:
+  * Folder mein "start_bot.bat" par double-click karein.
+  * Bot background mein bina kisi black CMD window ke silently chalu ho jayega.
+  * Aap black window ko band kar sakte hain — bot 24/7 chalta rahega!
+  * Browser mein URL: http://localhost:8000
+- Bot ko Stop karna:
+  * Jab bhi band karna ho, bas "stop_bot.bat" par double-click karein.
+
+--------------------------------------------------------------------------------
+7. DATA PERSISTENCE GUARANTEE (DATA KABHI GAYAB NAHI HOGA)
+--------------------------------------------------------------------------------
+- Database file: "xolia_trading.db" (SQLite)
+- Bot band ho jaye, laptop restart ho jaye, ya power cut ho:
+  * Aapka saara trade history, open positions, balance aur API keys 
+    hamesha permanently saved rahenge.
+  * Naye real trades jab execute honge, wo automatically ledger mein add hote jayenge.
+
+--------------------------------------------------------------------------------
+8. TELEGRAM NOTIFICATIONS
+--------------------------------------------------------------------------------
+- @BotFather se Telegram Bot Token aur apna Chat ID banayein.
+- Settings mein paste karke "📨 Send Test Alert" par test karein.
+- Real orders par instant Telegram alerts aayenge:
+  * Slot Buy Alert (Price, Qty, Target Price)
+  * Slot Exit Alert (Realized Profit, Net Cash)
+  * Daily 03:30 PM Closing Performance Summary
+
+--------------------------------------------------------------------------------
+9. PRODUCTION SAFETY CHECKLIST
+--------------------------------------------------------------------------------
+1. Trading Mode: Default "LIVE" (Real Groww Orders) ya "PAPER" (Virtual Testing).
+2. Market Hours: Somvaar se Shukravaar, 09:15 AM se 03:30 PM IST.
+3. Target Instrument: BANKBEES / NIFTYBEES (Highly liquid ETF).
+================================================================================
